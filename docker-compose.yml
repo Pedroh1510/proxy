@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  squid-proxy:
+    build: .
+    container_name: squid-proxy
+    ports:
+      - "3128:3128"
+    environment:
+      - PROXY_USER=meuusuario      # ← Altere aqui
+      - PROXY_PASS=minhasenha123   # ← Altere aqui
+    volumes:
+      - squid-logs:/var/log/squid
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "squidclient", "-h", "localhost", "-p", "3128", "mgr:info"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  squid-logs:
