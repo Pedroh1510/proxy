@@ -7,8 +7,8 @@ services:
     ports:
       - "3128:3128"
     environment:
-      - PROXY_USER=meuusuario      # ← Altere aqui
-      - PROXY_PASS=minhasenha123   # ← Altere aqui
+      - PROXY_USER=${PROXY_USER}      # ← Altere aqui
+      - PROXY_PASS=${PROXY_PASS}   # ← Altere aqui
     volumes:
       - squid-logs:/var/log/squid
     restart: unless-stopped
